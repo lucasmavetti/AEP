@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SemDesperdício</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header>
+  <div>
+    <div class="logo">Sem<span>Desperdício</span></div>
+    <div class="sub">Gerencie seus alimentos. Reduza o desperdício.</div>
+  </div>
+</header>
+
+<div class="tabs">
+  <button class="tab-btn active" onclick="mudarTab('alertas', this)">🔔 Alertas</button>
+  <button class="tab-btn" onclick="mudarTab('estoque', this)">🥦 Estoque</button>
+  <button class="tab-btn" onclick="mudarTab('cadastro', this)">➕ Cadastrar</button>
+  <button class="tab-btn" onclick="mudarTab('historico', this)">📋 Histórico</button>
+</div>
+
+<div class="container">
+
+  <div class="ods-badge">🌱 ODS 12 — Consumo e Produção Responsáveis</div>
+
+  <!-- ALERTAS -->
+  <div id="tab-alertas" class="tab-content active">
+    <div class="stats-row">
+      <div class="stat-box"><div class="num" id="stat-total">0</div><div class="label">Itens no estoque</div></div>
+      <div class="stat-box"><div class="num vermelho" id="stat-vence-hoje">0</div><div class="label">Vencem hoje ou já venceram</div></div>
+      <div class="stat-box"><div class="num amarelo" id="stat-vence-breve">0</div><div class="label">Vencem em até 3 dias</div></div>
+      <div class="stat-box"><div class="num verde-claro" id="stat-ok">0</div><div class="label">OK (+ de 3 dias)</div></div>
+    </div>
+    <div class="card">
+      <h2>⚡ Fila de Prioridade — Use primeiro estes itens</h2>
+      <div class="alerta-fila" id="fila-alertas">
+        <div class="vazio"><div class="icon">🎉</div>Nenhum alimento cadastrado ainda.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ESTOQUE -->
+  <div id="tab-estoque" class="tab-content">
+    <div class="card">
+      <h2>📦 Lista de Alimentos em Estoque</h2>
+      <div class="lista-alimentos" id="lista-estoque">
+        <div class="vazio"><div class="icon">🛒</div>Seu estoque está vazio. Cadastre alimentos.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CADASTRO -->
+  <div id="tab-cadastro" class="tab-content">
+    <div class="card">
+      <h2>➕ Cadastrar Alimento</h2>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Nome do alimento</label>
+          <input type="text" id="inp-nome" placeholder="Ex: Leite, Arroz, Tomate" />
+        </div>
+        <div class="form-group">
+          <label>Quantidade</label>
+          <input type="number" id="inp-qtd" placeholder="Ex: 2" min="1" value="1"/>
+        </div>
+        <div class="form-group">
+          <label>Unidade</label>
+          <select id="inp-unidade">
+            <option>unidade(s)</option>
+            <option>kg</option>
+            <option>g</option>
+            <option>L</option>
+            <option>ml</option>
+            <option>pacote(s)</option>
+            <option>caixa(s)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Validade</label>
+          <input type="date" id="inp-validade" />
+        </div>
+        <div class="form-group">
+          <label>Categoria</label>
+          <select id="inp-categoria">
+            <option>🥩 Proteína</option>
+            <option>🥦 Vegetal</option>
+            <option>🍎 Fruta</option>
+            <option>🥛 Laticínio</option>
+            <option>🍞 Grão/Cereal</option>
+            <option>🧃 Bebida</option>
+            <option>🧂 Tempero</option>
+            <option>🥫 Industrializado</option>
+            <option>Outro</option>
+          </select>
+        </div>
+      </div>
+      <br/>
+      <button class="btn btn-primary" onclick="cadastrarAlimento()">Cadastrar alimento</button>
+      <p id="msg-cadastro" class="msg-sucesso">✅ Alimento cadastrado com sucesso!</p>
+    </div>
+  </div>
+
+  <!-- HISTÓRICO -->
+  <div id="tab-historico" class="tab-content">
+    <div class="card">
+      <h2>📋 Histórico de Ações (Pilha — mais recente primeiro)</h2>
+      <div class="historico-lista" id="pilha-historico">
+        <div class="vazio"><div class="icon">📭</div>Nenhuma ação registrada ainda.</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
