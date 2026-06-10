@@ -19,6 +19,8 @@
   <button class="tab-btn active" onclick="mudarTab('alertas', this)">🔔 Alertas</button>
   <button class="tab-btn" onclick="mudarTab('estoque', this)">🥦 Estoque</button>
   <button class="tab-btn" onclick="mudarTab('cadastro', this)">➕ Cadastrar</button>
+  <button class="tab-btn" onclick="mudarTab('receitas', this)">🍳 Receitas IA</button>
+  <button class="tab-btn" onclick="mudarTab('compras', this)">🛒 Lista de Compras</button>
   <button class="tab-btn" onclick="mudarTab('historico', this)">📋 Histórico</button>
 </div>
 
@@ -30,7 +32,7 @@
   <div id="tab-alertas" class="tab-content active">
     <div class="stats-row">
       <div class="stat-box"><div class="num" id="stat-total">0</div><div class="label">Itens no estoque</div></div>
-      <div class="stat-box"><div class="num vermelho" id="stat-vence-hoje">0</div><div class="label">Vencem hoje ou já venceram</div></div>
+      <div class="stat-box"><div class="num vermelho" id="stat-vence-hoje">0</div><div class="label">Vencem hoje ou vencidos</div></div>
       <div class="stat-box"><div class="num amarelo" id="stat-vence-breve">0</div><div class="label">Vencem em até 3 dias</div></div>
       <div class="stat-box"><div class="num verde-claro" id="stat-ok">0</div><div class="label">OK (+ de 3 dias)</div></div>
     </div>
@@ -99,6 +101,58 @@
       <br/>
       <button class="btn btn-primary" onclick="cadastrarAlimento()">Cadastrar alimento</button>
       <p id="msg-cadastro" class="msg-sucesso">✅ Alimento cadastrado com sucesso!</p>
+    </div>
+  </div>
+
+  <!-- RECEITAS IA -->
+  <div id="tab-receitas" class="tab-content">
+    <div class="card">
+      <h2>🍳 Sugestão de Receitas com IA</h2>
+      <p class="descricao-secao">A IA analisa os alimentos que estão prestes a vencer e sugere receitas para aproveitá-los antes que estraguem.</p>
+      <br/>
+      <div id="receitas-ingredientes" class="ingredientes-aviso"></div>
+      <br/>
+      <button class="btn btn-primary" id="btn-receitas" onclick="gerarReceitas()">✨ Sugerir receitas com IA</button>
+      <div id="receitas-loading" class="loading-box" style="display:none">
+        <div class="spinner"></div>
+        <span>A IA está criando receitas com seus ingredientes...</span>
+      </div>
+      <div id="receitas-resultado" class="receitas-grid"></div>
+    </div>
+  </div>
+
+  <!-- LISTA DE COMPRAS -->
+  <div id="tab-compras" class="tab-content">
+    <div class="card">
+      <h2>🛒 Lista de Compras Inteligente</h2>
+      <p class="descricao-secao">O sistema identifica categorias com poucos ou nenhum item no estoque e sugere o que comprar.</p>
+      <br/>
+      <div id="compras-sugeridas" class="compras-lista"></div>
+      <br/>
+      <div class="separador"></div>
+      <br/>
+      <h2>➕ Adicionar item manualmente</h2>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Item</label>
+          <input type="text" id="inp-compra-nome" placeholder="Ex: Ovos, Azeite..." />
+        </div>
+        <div class="form-group">
+          <label>Quantidade</label>
+          <input type="number" id="inp-compra-qtd" value="1" min="1" />
+        </div>
+        <div class="form-group">
+          <label>Unidade</label>
+          <select id="inp-compra-unidade">
+            <option>unidade(s)</option><option>kg</option><option>g</option>
+            <option>L</option><option>ml</option><option>pacote(s)</option>
+          </select>
+        </div>
+      </div>
+      <br/>
+      <button class="btn btn-primary" onclick="adicionarItemCompra()">Adicionar à lista</button>
+      <br/><br/>
+      <div id="lista-compras-manual" class="compras-manual"></div>
     </div>
   </div>
 
